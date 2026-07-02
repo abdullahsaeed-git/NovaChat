@@ -1,14 +1,9 @@
-import React, {
-  createContext,
-  useContext,
-  useState,
-  ReactNode,
-  useEffect,
-} from "react";
+import React, { createContext, useContext, useState, useEffect } from "react";
+import type { ReactNode } from "react";
 import { supabase } from "../lib/supabase";
 
 import { signIn, signUp, signOut } from "./auth";
-import type { User, Chat, Message, Connection, BlockEntry } from "../types";
+import type { User, Chat, Connection, BlockEntry } from "../types";
 import { MessageStatus, MessageType } from "../types";
 
 interface StoreContextType {
@@ -246,7 +241,7 @@ export const StoreProvider: React.FC<{ children: ReactNode }> = ({ children }) =
     document.documentElement.classList.toggle("dark");
   };
 
-  const generateId = () => Math.random().toString(36).substr(2, 9);
+//   const generateId = () => Math.random().toString(36).substr(2, 9);
 const loadCurrentUser = async (userId: string) => {
     const { data: profile, error } = await supabase
       .from("profiles")
@@ -710,7 +705,9 @@ const getConnection = (otherUserId: string) => {
 
       if (error) throw error;
 
-      await loadConnections(currentUser.id);
+// Old: await loadConnections(currentUser.id);
+// New:
+await loadConnections();
     }
 
     // -------------------------
@@ -939,7 +936,7 @@ const getConnection = (otherUserId: string) => {
   };
 
  // Added the 'mode' argument to satisfy the Interface, even if we handle them the same way in the DB for now
-  const deleteChat = async (chatId: string, mode: "hide" | "clear" | "delete") => {
+  const deleteChat = async (chatId: string, _mode: "hide" | "clear" | "delete") => {
     if (!currentUser) return;
 
     const { error } = await supabase.from("deleted_chats").upsert({
@@ -952,7 +949,7 @@ const getConnection = (otherUserId: string) => {
   };
 
   const deleteMessage = async (
-    chatId: string,
+    _chatId: string,
     messageId: string,
     forEveryone: boolean,
   ) => {

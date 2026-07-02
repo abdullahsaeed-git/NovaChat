@@ -1,14 +1,30 @@
-export enum MessageStatus {
-    SENT = 'sent',
-    DELIVERED = 'delivered',
-    READ = 'read'
-  }
+// export enum MessageStatus {
+//     SENT = 'sent',
+//     DELIVERED = 'delivered',
+//     READ = 'read'
+//   }
   
-  export enum MessageType {
-    TEXT = 'text',
-    IMAGE = 'image',
-    SYSTEM = 'system'
-  }
+//   export enum MessageType {
+//     TEXT = 'text',
+//     IMAGE = 'image',
+//     SYSTEM = 'system'
+//   }
+
+// Replace the two 'export enum' blocks with this:
+
+export const MessageStatus = {
+  SENT: 'sent',
+  DELIVERED: 'delivered',
+  READ: 'read'
+} as const;
+export type MessageStatus = typeof MessageStatus[keyof typeof MessageStatus];
+
+export const MessageType = {
+  TEXT: 'text',
+  IMAGE: 'image',
+  SYSTEM: 'system'
+} as const;
+export type MessageType = typeof MessageType[keyof typeof MessageType];
   
   export interface User {
     id: string;

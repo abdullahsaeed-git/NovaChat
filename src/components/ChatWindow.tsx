@@ -1,12 +1,11 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { useStore } from '../services/store';
-import type { Message } from '../types';
+// import type { Message } from '../types';
 import {MessageStatus,MessageType} from "../types"
 import { 
-    Send, Search, MoreVertical, Paperclip, Copy, Trash2, Forward, CheckCheck, 
-    Reply, X, User as UserIcon, ShieldAlert, CheckSquare, Square, Info, 
-    Edit2, Ban, ShieldCheck, UserPlus, ChevronLeft, Eraser, Clock, ArrowLeft,
-    ChevronDown, CornerUpLeft, Lock, ChevronUp
+    Send, Search, MoreVertical, Paperclip, Copy, Trash2, Forward, CheckCheck, X, User as ShieldAlert, CheckSquare, Square, Info, 
+    Edit2, Ban, ShieldCheck, UserPlus, ChevronLeft, Clock, ArrowLeft,
+    ChevronDown, Lock
 } from 'lucide-react';
 
 interface ChatWindowProps {
@@ -281,7 +280,7 @@ const unreadMsgs = messages.filter(m => m.senderId !== currentUser.id && m.statu
              </div>
         )}
 
-        {filteredMessages.map((msg, index) => {
+        {filteredMessages.map((msg, _index) => {
             const isMe = msg.senderId === currentUser.id;
             const isSelected = selectedIds.includes(msg.id);
             const isFirstUnread = msg.id === firstUnreadId;

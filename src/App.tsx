@@ -1,11 +1,11 @@
-import { supabase } from "./lib/supabase";
+// import { supabase } from "./lib/supabase";
 import React, { useState, useEffect } from 'react';
 import { StoreProvider, useStore } from './services/store';
 import { Auth } from './components/Auth';
 import { ChatList } from './components/ChatList';
 import { ChatWindow } from './components/ChatWindow';
 // import { AITools } from './components/AITools';
-import { X, Trash2, Eraser, MessageCircleOff, Ban, Eye, EyeOff, History, RefreshCw, Forward, Search, FileText, User, Clock as ClockIcon, ShieldCheck, ShieldAlert, AtSign, UserCircle } from 'lucide-react';
+import { X, Trash2, Eraser, MessageCircleOff, Ban, Eye, EyeOff, History, RefreshCw, Forward, Search, FileText, User, Clock as ClockIcon, ShieldCheck, AtSign, UserCircle } from 'lucide-react';
 import { MessageType } from './types';
 
 const Modals = ({
@@ -222,7 +222,7 @@ const NewChatModal = ({ onClose }: { onClose: () => void }) => {
 };
 
 const SettingsModal = ({ onClose }: { onClose: () => void }) => {
-    const { currentUser, updateProfile, users } = useStore();
+    const { currentUser, updateProfile } = useStore();
     const [displayName, setDisplayName] = useState(currentUser?.displayName || '');
     const [username, setUsername] = useState(currentUser?.username || '');
     const [bio, setBio] = useState(currentUser?.bio || '');
@@ -310,7 +310,7 @@ const MainLayout: React.FC = () => {
   const { currentUser, chats, blockUser, unblockUser, handleCatchUp, getBlockStatus, deleteChat, setAlias, forwardMessages } = useStore();
   const [selectedChatId, setSelectedChatId] = useState<string | null>(null);
   const [activeModal, setActiveModal] = useState<{ type: string; msgIds?: string[]; userId?: string } | null>(null);
-  const [showAI, setShowAI] = useState(false);
+//   const [showAI, setShowAI] = useState(false);
 
   const activeChat = chats.find(c => c.id === selectedChatId);
   const targetUserId = activeChat ? activeChat.participants.find(p => p !== currentUser?.id) : null;
@@ -338,7 +338,7 @@ const MainLayout: React.FC = () => {
             onSelectChat={setSelectedChatId} 
             selectedChatId={selectedChatId} 
             onOpenSettings={() => setActiveModal({ type: 'settings' })}
-            onOpenAI={() => setShowAI(true)}
+            onOpenAI={() => console.log("Ai Feature comming soon")}
             onOpenNewChat={() => setActiveModal({ type: 'new_chat' })}
         />
       </div>
