@@ -31,7 +31,7 @@ export const Auth: React.FC = () => {
   
   // NEW: Toggle this to false to open up registration
   // const [isSignupBlocked, setIsSignupBlocked] = useState(false); 
-  const isSignupBlocked = false;
+  const isSignupBlocked = true;
 
   const handlePasswordLogin = async (e: React.FormEvent) => {
     e.preventDefault();
